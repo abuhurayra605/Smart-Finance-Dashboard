@@ -27,6 +27,7 @@
 <div class="top-actions"><span class="status"><i></i> Local mode</span><button class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button></div>
 </header>
 <section class="welcome"><div><p class="eyebrow">YOUR FINANCIAL OVERVIEW</p><h2>Welcome back!</h2><p>Here is your money summary.</p></div><button class="primary-btn" id="addTransactionBtn">＋ Add Transaction</button></section>
+<section class="export-actions"><button id="exportCSV" class="primary-btn">Export Excel (CSV)</button><button id="printReport" class="text-btn">Save PDF / Print</button></section>
 <section class="stats-grid">
 <article class="stat-card"><div class="stat-label">Total Balance <span>◈</span></div><h3 id="balance">৳0.00</h3><p>Available balance</p></article>
 <article class="stat-card"><div class="stat-label">Total Income <span>↗</span></div><h3 id="income">৳0.00</h3><p>Money received</p></article>
@@ -37,6 +38,7 @@
 <article class="panel" id="analytics"><div class="panel-heading"><div><p class="eyebrow">FINANCIAL ACTIVITY</p><h3>Income vs Expenses</h3></div><span class="period">All time</span></div><div class="chart-area" id="chartArea"><div class="empty-chart">Add transactions to see your activity chart.</div></div></article>
 <article class="panel" id="budgets"><div class="panel-heading"><div><p class="eyebrow">SPENDING PLAN</p><h3>Budget Overview</h3></div><button class="text-btn" id="setBudgetBtn">＋ Set budget</button></div><div id="budgetArea" class="budget-area"><p class="empty-state">No budget set yet.</p></div></article>
 </section>
+<section class="panel" style="margin-bottom:22px"><div class="panel-heading"><div><p class="eyebrow">SMART INSIGHTS</p><h3>Monthly Analytics</h3></div></div><div id="analyticsDetails" class="budget-area">No data yet.</div></section>
 <section class="panel transactions-panel" id="transactions"><div class="panel-heading"><div><p class="eyebrow">YOUR RECORDS</p><h3>Recent Transactions</h3></div><span class="period" id="transactionCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionList"><tr><td colspan="6" class="empty-state">No transactions yet. Add your first record.</td></tr></tbody></table></div></section>
 <footer>Smart Finance Dashboard <span>• Your data stays in this browser</span></footer>
 </main>
