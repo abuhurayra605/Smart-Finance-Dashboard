@@ -27,7 +27,10 @@
 <div class="top-actions"><span class="status"><i></i> Local mode</span><button class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button></div>
 </header>
 <section class="welcome"><div><p class="eyebrow">YOUR FINANCIAL OVERVIEW</p><h2>Welcome back!</h2><p>Here is your money summary.</p></div><button class="primary-btn" id="addTransactionBtn">＋ Add Transaction</button></section>
-<section class="export-actions"><button id="exportCSV" class="primary-btn">Export Excel (CSV)</button><button id="printReport" class="text-btn">Save PDF / Print</button></section>
+<section class="export-actions"><button id="exportCSV" class="primary-btn">Export Excel (CSV)</button><button id="printReport" class="text-btn">Save PDF / Print</button>
+<button id="exportJSON" class="text-btn">Export Backup</button>
+<button id="importJSON" class="text-btn">Restore Backup</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden></section>
 <section class="stats-grid">
 <article class="stat-card"><div class="stat-label">Total Balance <span>◈</span></div><h3 id="balance">৳0.00</h3><p>Available balance</p></article>
 <article class="stat-card"><div class="stat-label">Total Income <span>↗</span></div><h3 id="income">৳0.00</h3><p>Money received</p></article>
@@ -43,11 +46,23 @@
 <div class="panel-heading"><div><p class="eyebrow">SPENDING ANALYSIS</p><h3>Expense Categories</h3></div></div>
 <div id="categoryDetails" class="budget-area">No expense data yet.</div>
 </section>
-<section class="panel transactions-panel" id="transactions"><div class="panel-heading"><div><p class="eyebrow">YOUR RECORDS</p><h3>Recent Transactions</h3></div><span class="period" id="transactionCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionList"><tr><td colspan="6" class="empty-state">No transactions yet. Add your first record.</td></tr></tbody></table></div></section>
+<section class="panel" id="savingsPanel" style="margin-bottom:22px">
+<div class="panel-heading"><div><p class="eyebrow">FINANCIAL GOALS</p><h3>Savings Goals</h3></div>
+<button class="text-btn" id="addGoalBtn">+ Add Goal</button></div>
+<div id="goalsList" class="budget-area"></div></section>
+<section class="panel transactions-panel" id="transactions"><div class="panel-heading"><div><p class="eyebrow">YOUR RECORDS</p><h3>Recent Transactions</h3></div><span class="period" id="transactionCount">0 records</span></div><div class="filters">
+<input id="searchInput" placeholder="Search transactions...">
+<select id="filterType"><option value="">All Types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+<select id="filterCategory"><option value="">All Categories</option><option>Salary</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Health</option><option>Other</option></select>
+<input id="filterMonth" type="month">
+<select id="sortOrder"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="high">Highest Amount</option><option value="low">Lowest Amount</option></select>
+</div>
+<div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionList"><tr><td colspan="6" class="empty-state">No transactions yet. Add your first record.</td></tr></tbody></table></div></section>
 <footer>Smart Finance Dashboard <span>• Your data stays in this browser</span></footer>
 </main>
 </div>
 <div class="modal" id="transactionModal" aria-hidden="true"><form class="modal-card" id="transactionForm"><div class="modal-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Add Transaction</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div><label>Description<input id="description" maxlength="60" placeholder="e.g. Monthly salary" required></label><div class="form-row"><label>Amount (৳)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><label>Type<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></label></div><label>Category<select id="category"><option>Salary</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Health</option><option>Other</option></select></label><label>Date<input id="date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save Transaction</button></div></form></div>
+<div class="modal" id="goalModal" aria-hidden="true"><form class="modal-card" id="goalForm"><div class="modal-heading"><h2>New Savings Goal</h2><button type="button" class="close-btn" id="closeGoal">×</button></div><label>Goal name<input id="goalName" maxlength="50" required></label><label>Target amount<input id="goalTarget" type="number" min="1" step="0.01" required></label><label>Current saved amount<input id="goalSaved" type="number" min="0" step="0.01" value="0"></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelGoal">Cancel</button><button class="primary-btn">Save Goal</button></div></form></div>
 <div class="modal" id="budgetModal" aria-hidden="true"><form class="modal-card" id="budgetForm"><div class="modal-heading"><div><p class="eyebrow">MONTHLY PLAN</p><h2>Set Budget</h2></div><button type="button" class="close-btn" id="closeBudget">×</button></div><label>Monthly spending limit (৳)<input id="budgetAmount" type="number" min="1" step="0.01" required placeholder="e.g. 15000"></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelBudget">Cancel</button><button type="submit" class="primary-btn">Save Budget</button></div></form></div>
 <script src="js/app.js"></script>
 </body>
